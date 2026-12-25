@@ -6,24 +6,25 @@ echo "Script must run in admin mode"
 ECHO.
 :MENU
 ECHO ...............................................
-ECHO PRESS 1, 2 OR 3 to select your task, or 4 to EXIT.
+ECHO PRESS 1, 2, 3 OR 4 to select your task, or 5 to EXIT.
 ECHO FIRST TIME press 2!
 ECHO ...............................................
 ECHO.
 ECHO 1 - Download Apps
 ECHO 2 - Download Chocolatey
 ECHO 3 - Set Configurations
-ECHO 3 - Update Apps
-ECHO 4 - EXIT
+ECHO 4 - Update Apps
+ECHO 5 - EXIT
 ECHO.
 
 
 SET /P M=Type 1, 2, 3, 4 or 5 then press ENTER:
-IF %M%==1 GOTO GEN
-IF %M%==2 GOTO FIR
-IF %M%==3 GOTO CON
-IF %M%==4 GOTO UPG
-IF %M%==5 GOTO EOF
+IF "%M%"=="1" GOTO GEN
+IF "%M%"=="2" GOTO FIR
+IF "%M%"=="3" GOTO CON
+IF "%M%"=="4" GOTO UPG
+IF "%M%"=="5" GOTO EOF
+GOTO MENU
 
 REM developer tools
 :FIR
@@ -43,6 +44,7 @@ GOTO MENU
 :GEN
 REM basic apps
 choco install defaultapps.config
+REM install a Node version with nvm after opening a new terminal: nvm install lts
 GOTO CON
 
 :CON
